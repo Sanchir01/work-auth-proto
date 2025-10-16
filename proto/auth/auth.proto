@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package auth.v1;
+
+option go_package = "gitlab.rainbow.g310/SEmgushov/gateway-auth-proto";
+
+import "meshapi/gateway/annotations.proto";
+
+service AuthService {
+  rpc Register (RegisterRequest) returns (RegisterResponse) {
+    option (meshapi.gateway.http) = {
+      post: "/api/v1/auth/register"
+      body: "*"
+    };
+  }
+}
+
+
+message RegisterRequest {
+  string phone = 1;
+  string email = 2;
+  string password = 3;
+  string title = 4;
+}
+
+message RegisterResponse {
+  string email = 1;
+  string refresh_token = 2;
+  string access_token = 3;
+}
+
+
+
